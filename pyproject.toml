@@ -1,0 +1,50 @@
+[project]
+name = "mastodon-follow-manager"
+version = "0.1.0"
+description = "A small Mastodon 'Follow Manager' CLI app"
+readme = "README.md"
+requires-python = ">=3.8.1"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"},
+]
+dependencies = [
+    "Mastodon.py>=1.8.0",
+    "python-dotenv>=1.0.0",
+    "click>=8.1.0",
+    "pytest-bdd>=7.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0",
+    "pytest-mock>=3.10.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "poethepoet>=0.25.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.poe.tasks]
+start = { cmd = "python run_cli.py", env = { "PYTHONPATH" = "src" } }
+help = { cmd = "python run_cli.py --help", env = { "PYTHONPATH" = "src" } }
+login = { cmd = "python run_cli.py login", env = { "PYTHONPATH" = "src" } }
+logout = { cmd = "python run_cli.py logout", env = { "PYTHONPATH" = "src" } }
+engage = { cmd = "python run_cli.py engage", env = { "PYTHONPATH" = "src" }, help = "Find and follow users who have engaged with your posts" }
+cleanup = { cmd = "python run_cli.py cleanup", env = { "PYTHONPATH" = "src" }, help = "Clean up who you follow based on specified criteria" }
+status = { cmd = "python run_cli.py status", env = { "PYTHONPATH" = "src" } }
+test = { cmd = "python -m pytest", env = { "PYTHONPATH" = "src" } }
+test-all = { cmd = "python -m pytest tests/ -v", env = { "PYTHONPATH" = "src" } }
+test-unit = { cmd = "python -m pytest tests/test_storage.py tests/test_mastodon_client.py -v", env = { "PYTHONPATH" = "src" } }
+lint = "python -m flake8 src/ tests/"
+format = "python -m black src/ tests/"
+type-check = "python -m mypy src/"
+
+[project.scripts]
+follow-manager = "follow_manager.cli:main"
